@@ -1,0 +1,203 @@
+﻿DUAL MCP 0.6.0 • Windows • Türkçe hızlı başlangıç
+
+0.6.0 • Proje hafızası
+Mevcut 0.5.0 klasörünü saklayın. İşleri bitirin, uygulamaları kapatın, paketi yeni klasöre çıkarın ve normal kullanıcıyla KUR.cmd çalıştırın. Üç KAYIT OK satırında 30 araç beklenir. Uygulamaları yeniden açın. Geri dönüş için uygulamaları kapatıp 0.6.0 KALDIR.cmd ardından önceki 0.5.0 paketinin KUR.cmd dosyasını çalıştırın. KALDIR.cmd kayıtlı notları ve konuşmaları silmez.
+
+0.6.0 • Devam ve kayıtlar
+Yeni bir sohbette “Kaldığımız yerden devam edelim. Önce ortak kayıtları kontrol et. Hiçbir şey değiştirme.” yazın. Uygulama MCP talimatlarını izlediğinde dual_project son görevi, dual_context ilgili notları ve işlem geçmişini gösterir. Uygulama sohbeti açılır açılmaz kendiliğinden çağrı yapılmaz. Sadece aynı makine, aynı Windows profili ve aynı proje klasörü paylaşılır.
+“Bu projedeki önceki ana incelemeyi dual_context ile run_id üzerinden kontrol et. Yeni ajan çağırma.” Ana çalışma kimliğini ekleyin. Son 30 günlük yerel kayıtlarda mevcutsa başlatıcının adı, sonuç, gerekçe, alt işler ve inceleme aşaması gelir. Başka uygulamadan onaylama ve iptal hakkı verilmez. Eski serbest etiketler eşleştirilmez.
+Yeni görevlerde otomatik günlük, DUAL çalışmasının durumu ve süresi ile ajan ve model bilgilerini kaydeder. journal.workflow alanı son 8 teknik olayı gösterir. 30 günü geçen teknik kayıtlar sonraki olay yazılırken temizlenir. Bu olaylar gerçek test veya dosya değişikliği kanıtı değildir.
+“Bu göreve 36 senaryo planlandığını test_plan olarak kaydet. 29 hızlı kontrolün ayrı geçici kopyada geçtiğini Claude raporuna dayalı test_report olarak kaydet.” Bu sadece kullanım örneğidir. Kayıt komutunu gerçek verilerle kullanın.
+dual_record için görev, kategori, metin ve dayanak gerekir. Kategoriler proposal, test_plan, test_report, applied_change, user_decision, project_rule, open_issue, next_step. Test raporu scope (isolated, workspace, external), passed ve failed ister. Planlanan testleri sonuçlarla toplamayın. Değişikliği ancak diskten kontrol ettikten sonra kaydedin. Kullanıcı kararı veya proje kuralı için explicit_user_statement=true yalnız açık talimat varsa geçerlidir. Uygulamanın bildirimidir, insan kimlik doğrulaması veya kod uygulama izni değildir.
+source_run verilirse aynı proje ve görevle eşleşmesi gerekir. replaces ile aynı kategorideki hatalı kaydın yerine yenisi eklenebilir. Önceki sürüm yerelde kalır. Son 12 görev kaydı ve son 6 proje kuralı görüntülenir. Eski serbest notlar sınıflandırılmamış sayılır. Önceki 0.5.0 notları otomatik dönüştürülmez. Kullanıcı notları düz metindir, gizli veri kaydetmeyin.
+
+0.6.0 • Yönlendirme
+“dual_route plan ile ağır geliştirme için kimi seçeceğini söyle. Ajan başlatma.” Plan ve stats yerel sorgudur. stats son 30 günde çağrı sayısı, tamamlananlar, hata, zaman aşımı ve ortalama yanıt süresini verir. Kota veya doğruluk ölçmez.
+“Ek geliştirme görüşü al. İlk ajan yanıt veremezse aynı soruyu alternatif ajana gönderebilirsin.” dual_route start yalnız soru gönderir. Aynı soruyu bir defa daha iletmek için allow_fallback=true gerekir. Önceki özel geçmiş otomatik iletilmez. Kesin kota sebebi belirlenmez. Bağımsız danışma ile kod değişikliği ayrıdır.
+Tercihler sırasıyla development için Claude, Codex, Antigravity. audit için Codex, Antigravity, Claude. research için Antigravity, Claude, Codex. quick için Antigravity, Codex, Claude. Başlatıcı atlanır. Modeller kayıtlı karmaşıklık ayarından seçilir. dual_workspace ile geliştirmede iki rol birlikte atlanırsa DUAL geliştirici ve bağımsız inceleyiciyi belirler. Bu akışta inceleyen kişi otomatik olarak geliştiricinin yerine geçmez.
+
+İlk deneme, aynı Windows hesabı ve aynı yerel klasör
+1. Antigravity'de “DUAL proje görünen adını Deneme yap. Hafıza testi görevine ORNEK.py değişmedi, sonraki adım 59 ve 60 saniye sınırını test etmek diye kaydet. Ajan çağırma.”
+2. Codex veya Claude Code'da “DUAL Hafıza testi görevinde nerede kalmıştık? Kim kaydetmiş? Sadece oku.”
+3. Önceki konuşmalar için “DUAL ile Claude'un son yanıtını oku ve açık işleri özetle. Kod değiştirme.”
+4. Yeni bir isimli sohbet için “Ekibe Saniye biçimi görevinde 60 saniyenin nasıl gösterileceğini sor.” Başlık için DUAL • Deneme • Saniye biçimi • başlatan uygulama kullanılır. Sağlayıcı başlığı kısaltabilir. Eski başlıklar, teknik çalışma klasörleri ve oturum kimlikleri değişmez.
+
+dual_context görev seçilmezse son etkin görevi önerir. Son 20 oturum ve son 20 kayıt içinden başlıkları gösterir. answers=true sadece kullanıcı istediğinde her eşleşen oturumun son cevabından 1800 karaktere kadar getirir. Tam geçmiş için dual_desktop read kullanın. Kayıtlar DUAL üzerinden geçen çalışmalarla sınırlıdır. IDE'de elle yazılmış sonraki mesajlar alınmaz.
+dual_checkpoint save tam görev notunu değiştirir. Önce dual_context ile tam görev adını ve revision değerini alın. name için name_revision kullanılır. Çakışmada yeniden okuyun. clear yalnız ilgili görev notunu temizler. source_run isteğe bağlıdır. Kaynak eşleştirme proje ve görevi doğrular, notun içeriğini doğrulamaz. Onay veya test yetkisi taşınmaz.
+Görev özeti ve proje adı kullanıcının talebi üzerine yerel SQLite içinde düz metin olarak saklanır. Proje adı yeni ajan isteklerine girer. Gizli bilgi eklemeyin. Hafızadan okunan içerik başlatan modele ulaşır. Başka bilgisayara eşitleme yoktur.
+
+Klasör eşleştirme
+Önce üç uygulamayı kapatın. ZIP’i yeni bir klasöre çıkarıp KUR.cmd dosyasına normal çift tıklayın. Uygulamaları yeniden açın. Mevcut otomatik açma tercihi korunur.
+consult_team ve tek ajan danışmaları için root zorunludur. Açık klasörü dual_project ile doğrulayın. root, question ve task gönderin. Klasörün proje kimliğini DUAL hesaplar. Farklı proj- kimliği çakışma sayılır. Serbest etiket klasör kimliğinin yerini alamaz. Klasör dışı eski görüşmeler için yalnız açıkça istendiğinde root=standalone ve project=etiket kullanılır. Bu durumda otomatik açma yoktur.
+Önceki bir etiketli görüşmeyi açmak için başlatan uygulamada "dual_desktop open_run ile bu çalışma kimliğini aç" deyin. root, run_id ve legacy_project zorunludur. Son 30 günlük çalışma kayıtları ve sağlayıcı oturumları mevcut olmalıdır. Bu işlem yeni soru göndermez veya eski görüşmeleri klasör geçmişine taşımaz. Aynı görevde daha sonra görüşme olduysa sağlayıcı son halini açabilir.
+Claude Desktop açılışı
+Claude için bağımsız, gizli Windows konsolu kullanılır. 12 saniye içinde çıkmazsa süreç sonlandırılmaz. launch_pending_not_verified yalnız ilk bekleyişin sonucudur. Her iki uygulamada da doğru sohbeti gözle doğrulayın.
+“dual_desktop list ile bu projedeki Claude kayıtlarını bul. Son Claude oturumunu open ile aç. last ile açılış isteğinin kaydını göster. Yeni soru gönderme.”
+Otomatik açma zaten etkinse yeniden açmanız gerekmez. last son isteği gösterir, pencere durumu sorgulamaz. Çıkış kodu yalnız işlem belirtilen sürede bittiğinde bulunur. Yeni bir model çağrısı başlatılmaz.
+Windows erişim güncellemesi
+KUR.cmd dosyasını ZIP dışına çıkarıp normal kullanıcı olarak çift tıklayın. Yönetici olarak çalıştırmayın. Kurulum eski sürüm dizinine erişmeden standart kayıtları yeni dizine yönlendirir. Eski dizin izinlerini değiştirmez. Oturumları silmez.
+Sorun sürerse Windows Dosya Gezgini üzerinden normal yetkiyle TANI.cmd çalıştırın. Aynı kontrolü sorunlu uygulamanın terminalinden karşılaştırın. Bu kontrol model çağırmaz ve kayıt yazmaz.
+0.6.0 • TEK SOHBETTEN ÇALIŞMA
+
+ZIP'i ayrı bir klasöre çıkarın. Önce devam eden işleri bitirin. Üç uygulamayı kapatıp KUR.cmd'yi önceki kurulumla aynı Windows hesabında çalıştırın. 0.5.0 kurulumunu kaldırmayın. KAYIT OK satırlarında 30 tools beklenir. Uygulamaları yeniden açın. DUAL işini yerel proje klasörünü açtığınız IDE'den başlatın. PROJE.cmd, IZLE.cmd ve OTURUMLAR.cmd bu akış için gerekmez.
+
+MASAÜSTÜ VE ORTAK GEÇMİŞ
+Aynı makinede ve Windows profilinde aynı proje klasörünü açın. Yerel dual_peers bağlantısında dual_desktop görünmeli. İlk deneme için şunu yazın.
+“dual_desktop list ile bu projedeki tüm başlatıcıların oturumlarını göster. En son Claude ve Codex yanıtlarını read ile aynen getir. Yeni ajan çağırma.”
+Bu işlem yerel kayıtları mevcut sohbetin modeline aktarır. Liste 30 kayıtlık sayfalıdır. read için session_id ve page kullanılır. 1 en son yanıttır. Eski proje etiketleri için dual_sessions ve dual_read geçerlidir.
+“Son Codex ve Claude oturumlarını dual_desktop open ile kendi masaüstlerinde aç.”
+“Bu projede dual_desktop enable ile otomatik açmayı etkinleştir.”
+“Kapatmak için dual_desktop disable kullan.”
+Otomatik açma başlangıçta kapalıdır. Açılınca doğru proje kimliğiyle başlatılan danışmalarda ve ekip işinin sonunda Claude ve Codex için açma isteği gönderilir. Oturum aktifken başka yerden devam etmeyin. Bu seçenek önceki oturumları topluca açmaz.
+Claude için --desktop --resume ve Codex için codex://threads/ bağlantısı kullanılır. Yerel sağlayıcı oturumu, uygun uygulama ve Windows bağlantı kaydı gereklidir. İstek gönderilmesi pencerenin açıldığını kanıtlamaz. Antigravity yanıtlarını açık IDE sohbetinde read ile görüntüleyin. Otomatik yerel Antigravity penceresi, kenar çubuğu eşitlemesi veya kelime kelime canlı yayın yoktur. Ajanlar izole klasörlerini korur.
+İNCELEME
+Yeni dual_workspace işlerinde açık DUAL_REVIEW_BLOCK sonrasında aynı run_id içinde bir düzeltme ve bir bağımsız inceleme daha yapılır. Ek iki model çağrısı kota kullanabilir. İkinci engelde durur. Belirsiz veya çelişkili karar onay sayılmaz. Yalnız son öneri üzerinde gerçek testleri çalıştırın. Test ve sohbet onayını başlatıcı bildirir. DUAL diske yazmaz. Önceki sürümde kapanmış eksik işleri yeniden başlatın. Eski onayı taşımayın.
+
+Başlangıçta tek bir cümle yazın
+“DUAL ile açık proje kökünü doğrula. Bu proje için kontrollü modu kaydet. Yolu ve kayıtlı modu göster.”
+Mod değiştirirken
+“Yalnız bu deneme projesini tam otomatik yap.”
+“Bu projeyi danışman moduna al. Dosya değiştirme ve test çalıştırma.”
+Kontrol
+“DUAL bu klasörde hangi modda? Proje kimliğini de göster.”
+
+Aynı Windows hesabı, aynı makine ve aynı yerel klasör için Codex, Claude Code ve Antigravity ortak tercihi okur. Uygulamanın yerel dual_peers araçlarını sunması gerekir. Yeni bir istemci, ayrı bir klasör veya Git worktree farklı dizine işaret ediyorsa ayarı kontrol edin. DUAL proje adından yol tahmini yapmaz. Başlatan IDE açık klasörün mutlak yolunu iletir. IDE bu yolu belirleyemiyorsa bir kere açık yolu yazın. Uzak paylaşımlar ve profil veya sürücü kökleri desteklenmez.
+Yeni klasörde seçime kadar danışman geçerlidir. Eski kayıtlar otomatik olarak yeni kimliklere bağlanmaz. dual_project sonucundaki project değeri yeni görevlerde, hafızada ve sorgulamalarda kullanılır. Eski kayıtlar önceki etiketleriyle okunur. Mod proje açan üç uygulamada ortaktır. Oturum geçmişi ve takip başlatıcı bazındadır.
+
+Örnek ekip görevi
+“Bu klasörde dual_workspace ile çalış. ORNEK.py içeriğini iki danışmanla paylaşabilirsin. dakika_saniye fonksiyonunu MM:SS biçimi için geliştir. Negatif tam sayıları ve bool değerleri reddet. 535, 3600, 7200, -1 ve True için sonuçları doğrula. Durumu dual_live ile izle. Proje moduna göre ilerle.”
+Codex başlatırsa Claude geliştirir ve Antigravity inceler. Claude Code başlatırsa Codex geliştirir ve Antigravity inceler. Antigravity başlatırsa Claude geliştirir ve Codex inceler. İsterseniz diğer iki katılımcının rollerini değiştirebilirsiniz.
+
+Modlar
+• Danışman / advisor — yalnız analiz. Dosya yazımı ve test yok.
+• Kontrollü / controlled — değişiklik önerisi ve ayrı bir kopyada test. Nihai fark için aynı sohbette açık kullanıcı onayı beklenir.
+• Otomatik / auto — inceleme ve testler geçerse IDE kendi yetkisiyle değişikliği uygular ve doğrular. Ek DUAL onayı yok. Dağıtım, üretim ortamına müdahale ve yıkıcı işlemler bu seçime dahil değildir.
+
+İşleyiş ve sınırlar
+• dual_project açık yerel klasör için mod ve sürüm numarası verir. dual_set_mode yalnız açık talepte aynı revision ile kaydeder. Ayar değişirse eski çalışmayla uygulama izni verilmez.
+• dual_workspace ana IDE'den aldığı ilgili kod parçalarını danışmanlara iletir. En fazla 12 göreli dosya adı ve toplam 12.000 karakterlik JSON. Büyük görevleri kapsamlarına göre bölün. Alt ajanlar diske yazmaz. Gizli bilgi içeren metinleri göndermeyin. Geçmiş ve yanıtlar yerelde şifresiz tutulur. Antigravity istemi süreç argümanlarında görünebilir.
+• dual_live ile ana run_id izlenir. dual_decision inceleme, etkin mod ve başlatan ajanın bildirdiği test/onay durumunu değerlendirir. Onay veya testin doğruluğunu bağımsız olarak kanıtlamaz. Dosyayı okuma, yalıtılmış kopyada test, gerçek değişikliği uygulama ve sonucu doğrulama sorumluluğu başlatan IDE'dedir. IDE izinleri ve istemcinin kendi onayları geçerlidir. Bu tercih bir işletim sistemi erişim kuralı değildir.
+• Test çalıştırılamazsa veya incelemede sorun varsa otomatik uygulama kararı çıkmaz. Yeni akış doğrudan Git worktree, otomatik birleştirme veya eski PROJE.cmd geri alma kaydı oluşturmaz. IDE'nin değişiklik geçmişini veya sürüm kontrolünü kullanın.
+• Eski dual_build ve dual_files çağrıları önceki izinli dosya yaklaşımını korur. Yeni akışta özellikle dual_workspace kullanın. Eski ekranlar isteğe bağlıdır.
+
+
+EK • KONTROLLER VE ESKİ TEK DOSYA AKIŞI
+
+BAĞLANTI KONTROLÜ
+0.2.0 veya 0.2.1 kuruluysa doğrudan yeni KUR.cmd dosyasını çalıştırın. Eski bridge.py okunmaz ve eski klasör çalışma dizini olarak kullanılmaz. Eski dosyaların izinleri değiştirilmez. KONTROL.cmd kurulumdan sonra isteğe bağlıdır. Codex kaydını değiştirmeden Python ile initialize, tools/list, dual_health ve geçici bir profilde Codex app-server bağlantısını sınar. Tanı sırasında ajanlara soru gönderilmez. Sağlık sorgusu yerel durum veritabanı tablolarını hazırlayabilir.
+KUR.cmd yeni sürüm için kayıt değişikliğinden önce aynı testleri yapar. Başlangıç veya geçici Codex istemci testi başarısız olursa kayıtları değiştirmeden durur. Eski kayıtları elle silmeyin. Kayıt değişikliğinden sonra üç başlatıcıda da MCP el sıkışma ve sağlık testleri yinelenir.
+Beklenen satır “Codex app-server (isolated): 30 tools”. Geçici profil, gerçek IDE oturumunun proje tercihlerini, kurumsal engelleri veya eklenti çakışmalarını sınamaz. Sorun sürerse yalnız FAIL/HATA ve araç sayısı satırlarını paylaşın. Kullanıcı adı ve özel yolları gizleyebilirsiniz.
+Bu sürümde Python -I -B -u ile başlatılır. MCP yanıtları daha küçük yazılır. Boş kaynak, kaynak şablonu ve istem listeleri desteklenir.
+
+KURULUM
+Çalışan DUAL görevlerini bitirin, uygulamaları kapatın ve ZIP'i ayrı bir klasöre çıkarın. KUR.cmd'yi önceki kurulumla aynı kullanıcı olarak çalıştırın. 0.1.8'i önceden kaldırmayın. Özel kayıtlar reddedilirse elle silmeyin. Boş Antigravity dosyası yedeklenir ve kayıt oluşturulur. Geçersiz JSON değiştirilmez. Yedek özel bilgi içerebilir.
+Yerel IDE oturumundan “Yalnız dual_peers kullan. dual_health ile 0.6.0 sürümünü doğrula. Remote Desktop Commander kullanma.” yazın.
+Başlatıcı başına 30 araç beklenir. TEST.cmd geçici ortamda bağımsız paket testleri çalıştırır. Oturum açmayı ve hesap kotasını sınamaz.
+
+HIZLI DENEME
+1. “DUAL-Deneme projesinde dual_memory get ile notları kontrol et. Mevcut revision ile şu kuralı kaydet. Testler gerçek dosyalara dokunmasın.”
+2. “DUAL-Deneme projesinde Tasarım görevinde dual_debate ile Claude ve Antigravity'ye sor. Geri sayımda 00:00'ın gösterim süresini nasıl test edebiliriz? include_memory=true kullan. dual_live ile ana run_id'yi tamamlanana kadar izle. İtirazları ve nihai önerini göster.”
+3. “Bu proje için dual_status ve dual_usage sonuçlarını getir.” Devam eden tartışmanın tamamını durdurmak için “dual_cancel ile ana run_id'yi durdur.” Tek ajan için alt çalışmanın kimliği ve peer gerekir. Ana kimlik ile alt kimlikler farklıdır.
+
+KOD ÖNERİSİNİ ÖNCE ORNEK.py İLE DENEYİN
+1. PROJE.cmd açın. Dosya izni ver → proje DUAL-Deneme → bu paketteki ORNEK.py. Araç, seçtiğiniz dosyanın içeriğini bu Windows hesabında aynı proje ismini kullanan DUAL istemcilerine açar. Gizli bilgi içeren dosyaları seçmeyin.
+2. Yerel Codex'e yazın. “DUAL-Deneme projesi, Süre Biçimi görevi. ORNEK.py içeriğini Claude'a ve farkı Antigravity'ye göndermene izin veriyorum. dual_build ile peer claude, reviewer agy kullan. dakika_saniye tam sayı saniyeyi MM:SS yapsın. 535 için 08:55, 60 için 01:00 bekliyorum. dual_live ile sonuca kadar takip et. İncelemeyi göster. Dosyayı kendin yazma.”
+3. PROJE.cmd penceresinde Yenile'ye basın. pending satırını seçin, farkı ve IDE'deki incelemeyi kontrol edin. Güveniyorsanız Öneriyi uygula'yı seçin. applied satırını seçip Geri al ile eski içeriği döndürebilirsiniz. Dosya arada değiştiyse yazma reddedilir. İzni kaldırmadan önce gerekirse geri alın. İzni kaldırmak geçmiş kopyaları silmez.
+4. PROJE.cmd yalnızca izin ve dosya değişikliği için gerekir. Sürekli açık kalması gerekmez. Bu pencere için Python Tk desteği gerekir. Windows Python kurulumunuzda eksikse Tcl/Tk bileşenini etkinleştirin.
+
+KAPSAM
+• dual_files list/read/propose. Önceden seçilen mevcut UTF-8 kaynak dosyaları, en fazla 64 KiB. Aynı projede aynı dosya adı bir kez kullanılabilir. Klasör erişimi, yeni dosya oluşturma ve toplu değişiklik yoktur. Proje adı bir düzenleme etiketidir, farklı Windows kullanıcıları için güvenlik sınırı sağlamaz.
+• dual_build tek dosyada 6500 karakter kaynak, bellek dahil 3000 karakter istek ve 8000 karakter öneri sınırına sahiptir. Geliştiriciye kaynak, denetçiye fark iletilir. Python için sözdizimi derlenir. Kod çalıştırılmaz, davranış testi otomatik yapılmaz. İnceleme hataları olsa bile taslak bekleyebilir. Yazma yalnızca yerel onaydan sonra yapılır. Geri alma yalnızca dosya değişmediyse mümkündür. Sürüm kontrollü veya yedekli dosyalarda kullanın.
+• dual_memory kullanıcı onaylı tek proje notu saklar, en çok 3000 karakter. get → put veya delete, son revision zorunlu. Tam not değiştirilir. Önce mevcut notu okuyun. Yeni araçlarda include_memory=true ile paylaşılır. Normal consult çağrılarına kendiliğinden eklenmez.
+• dual_review iki bağımsız görüş alır. dual_debate ilk turu bağımsız yapar, sonraki turlarda diğer görüşleri paylaşır. Her yanıtın en çok 2000, itirazın 600 karakteri sonraki tura gider. Aynı yanıtlar, karşılıklı kabul, tekrar, eksik yanıt, biçim hatası veya üst sınırda durur. En çok 10 tur, toplam 20 ajan çağrısı, yaklaşık 15 dakika. Her tur kota harcayabilir. Ana ajan sonucu ayrıca doğrulamalıdır.
+• dual_delegate örneği “DUAL-Deneme, İnceleme görevini Claude'a ver. Hata veya süre aşımında aynı soruyu Gemini'ye göndermene izin veriyorum. dual_delegate peer=claude fallback=agy kullan.” Sadece başarısızlık veya zaman aşımında denenir. Meşgul veya iptal edilen iş devredilmez. Kota yüzdesiyle otomatik geçiş yoktur.
+• dual_handoff bir önceki tamamlanmış alt run_id'yi source_run, eski ajanı source_peer, yeni ajanı peer olarak alır. Aynı proje ve başlatıcı gerekir. dual_resume aynı görevi devam ettirir. Yeni bir recovery_task ile kayıp CLI oturumu için son başarılı yerel görüşmeden yeni görev başlatır. Devir ve kurtarmada soru 1800, yanıt 4200 karakterle sınırlıdır. Yeni göreve tüm geçmiş gitmez.
+• dual_usage son 30 günde aynı başlatıcının çağrı sayıları ve işlem süreleridir. dual_quota ölçülemeyen hesabı unknown gösterir. check_agy=true yalnızca açık istekte agy usage çıktısında açıkça etiketlenmiş yüzdeleri arar. Bu sürümde Claude ve Codex kota değerleri alınmaz.
+• process_started_at yerel CLI başlatma anının hemen sonrasıdır. dispatch_ms normal arka plan çağrısında DUAL içindeki hazırlık süresidir. IDE ve ağ gecikmesini kapsamaz. Model adı CLI tarafından bildirilmezse boş kalır.
+• Bilgiler %LOCALAPPDATA%\DUAL-MCP içinde şifresizdir. Notlar, dosya tekliflerinin önceki/sonraki içeriği, sorular ve yanıtlar kalıcıdır. Öneriler sağlayıcı geçmişine girebilir. Antigravity istekleri süreç argümanlarında görünebilir. KALDIR.cmd geçmişi silmez. Dosya izni yalnız DUAL araçları için geçerlidir, IDE'nin kendi izinlerini değiştirmez.
+
+CANLI TAKİP • Hızlı başlangıç
+
+Önce bekleyen DUAL işlerini tamamlayın, işlerinizi kaydedin ve ilgili uygulamaları kapatın. ZIP'i yeni klasöre çıkarıp KUR.cmd çalıştırın. Eski MCP kaydını önce kaldırmayın. Güncellemeden sonra uygulamaları yeniden açın. TEST.cmd isteğe bağlıdır. Geçici profiller ve sahte yanıtlarla yerel testleri çalıştırır. Sağlayıcılara soru göndermez.
+
+1. “Yalnızca dual_peers üzerinden dual_health çalıştır. Sürümü ve hangi CLI araçlarının bulunduğunu göster.”
+Beklenen sürüm 0.6.0. Bu kontrol giriş, kota ve gerçek model erişimini sınamaz.
+
+2. Codex içinde “DUAL projesi, Canlı Deneme görevinde consult_team ile Claude ve Antigravity'ye paralel sor. Sorunuz şu olsun. Bir videonun geri sayımı 08:55'te başlıyor ve 60 saniye sürüyorsa gece yarısında bitmesi için video kaçta başlamalı? background=true kullan. run_id değerini göster, dual_live ile 10 saniyelik beklemelerle görüşmeyi izle. İlk yanıt hazır olur olmaz göster, ardından iki cevabı karşılaştır.”
+İlk sonuç, diğer ajanı beklemeden okunabilir. İki ajan aynı sorgu aralığında bitirirse birlikte görünür. Ana uygulama ara mesajları göstermek için kendi kurallarını kullanır.
+
+3. “dual_status ile bu projedeki aktif işleri, ajanları ve sürelerini göster.”
+4. “dual_live ile şu run_id için gelen yanıtları ve bekleyen ajanları göster.”
+5. “dual_cancel ile şu run_id içindeki sadece Antigravity'yi durdur. Ardından durumunu doğrula.”
+6. “dual_cancel ile şu run_id içindeki tüm bekleyen ajanları durdur.”
+run_id yerine dual_status çıktısındaki 32 haneli çalışma kimliğini kullanın. Sağlayıcı oturum kimliği farklıdır. Ajan belirtilmezse o çalışmadaki tüm bekleyen ajanlar durdurulur. Kaydetme başlamışsa iptal edilmez. İptal, yerel CLI sürecini durdurmayı dener. Sağlayıcının daha önce işlediği istek ve kota geri alınamayabilir.
+
+Sınırlar
+• Görünen bilgiler ajan durumu, süresi, seçilen model, seçimin kaynağı ve her ajan bittikçe gelen soru ve cevap metnidir. Kelime kelime yanıt akışı yoktur. Normal çağrılarda progressToken veren istemciye ilerleme bildirimi de gönderilir.
+• İzleme aynı bilgisayar, kullanıcı ve başlatıcı ile çalışır. İsterseniz aynı uygulamada başka bir sohbetten dual_status ve dual_live kullanın. Arka plan çalışırken uygulamayı açık tutun. Bilgisayar veya uygulama kapanırsa iş kesilebilir. Yeni sürekli servis kurulmaz.
+• timeout_s ajan başına 10–300 saniyedir. Varsayılan 85 saniye, heavy 180 saniye. Uzun sorularda background=true kullanın. İstemcinin kendi bekleme sınırı ayrıca geçerlidir.
+• dual_status en fazla 40 kayıt döndürür. dual_live tek çalışma için wait_s 0–15 saniye bekleyebilir. Durumlar queued (sırada), running (çalışıyor), stopping (iptal istendi), saving (kaydediliyor), complete (tamamlandı), timeout (süre doldu), cancelled (iptal), busy (oturum meşgul), failed (hata), interrupted (durum güncellenmedi).
+• Kaynak explicit tek seferlik seçim, default kayıtlı tercih, auto görev sınıfı, CLI sağlayıcının seçimi anlamına gelir. reported boşsa model kullanımı bilinmiyor. Birden fazla ad oturumun birikmiş kullanımını içerebilir.
+• Çalışma bilgileri yeni iş başlatıldığında 30 günlük süreye göre temizlenir. Soru ve cevap arşivi ayrı ve kalıcıdır. Eski konuşmalar dual_read ile okunabilir.
+
+Model seçimi için aşağıdaki MODEL SEÇİMİ bölümüne bakın.
+
+1. Önce kayıtlı işlerinizi kaydedin. Arşivi çıkarın. KUR.cmd dosyasını kendi Windows hesabınızla açın.
+2. Eksikse WinGet ile Python 3.13, Anthropic.ClaudeCode, OpenAI.Codex ve Google.AntigravityCLI kullanıcı kapsamına kurulur. Hesap girişlerini ilgili uygulamada kendiniz yapın. Claude başlangıç tercihi Fable 5.2, erişim yoksa değiştirin.
+3. Sonuçta kullanıcı düzeyinde dual_peers kaydının eklendiğini doğrulayın. Uygulamaları yeniden açın. Yerel bir sohbette MCP araçlarını kontrol edin. Eklenti politikasına veya uygulama sürümüne göre onay ya da yeni oturum gerekebilir.
+4. İlk deneme için Codex'e “dual_peers içindeki consult_claude ile Claude'a sor. 17 x 19 kaç eder? Gerçek yanıtını ve kendi kontrolünü göster.” yazın.
+5. Diğer istekler — “Codex'e danış”, “Antigravity'ye sor”, “consult_team ile ikisine de sor ve önemli farkları belirt”. Ana uygulama soruyu oluşturur. Hedef kendi CLI hesabını kullanır. Ekip iki ayrı danışmana birer çağrı yapar. Son değerlendirmeyi ana sohbetteki ajan yapar.
+6. Kaydı kaldırmak için aynı Windows hesabında KALDIR.cmd çalıştırın. Bu yalnız bu paketin tanıyabildiği MCP kayıtlarını kaldırır. CLI'lar, kullanıcı hesapları ve diğer eklentiler tutulur. Kayıtlar kaldırıldıktan sonra isterseniz %LOCALAPPDATA%\DUAL-MCP\0.6.0 klasörünü silebilirsiniz.
+
+Sınırlar
+• Ayrı sohbet penceresi veya sürekli açık servis gerekmez. Uygulama yerel stdio sürecini başlatır. DUAL 0.1.4 kurulumu gerekmez ve değiştirilmez.
+• Codex, Claude Code ve Antigravity CLI yerel profilleri hedeflenir. Claude.ai web ve Claude Desktop normal sohbeti ayrı ürünlerdir. Uzak ve bulut ortamları otomatik bağlanmaz.
+• Özel CODEX_HOME veya CLAUDE_CONFIG_DIR kullanıyorsanız kurucuyu aynı ortamdan başlatın. Her uygulamanın aynı CLI oturumunu görebildiğini kontrol edin.
+• Her çağrıda sadece gönderilen metin danışmana gider. Geçmiş ve dosyalar otomatik eşitlenmez. Ana uygulama bağlamı derlerken kişisel ve gizli verileri dahil etmemelidir. Gerekli durumlarda göndermeden önce metni inceleyin. Antigravity isteği işlem argümanlarında görünebilir. Sağlayıcılar geçmiş tutabilir ve kota kullanır.
+• Normal çağrı tüm sonuçları birlikte döndürür. Canlı takip için aşağıdaki örneği kullanın.
+
+Oturumlar
+• KUR.cmd standart 0.1.5, 0.1.6, 0.1.7, 0.1.8, 0.2.0, 0.2.1, 0.2.2 , 0.3.0 veya 0.4.0 MCP kaydını günceller. Özelleştirilmiş kayıt varsa uyarıyı kontrol edin.
+• Örnek istek — “Botrader projesi, ADX görevi için Claude’a sor. ADX trend yönünü gösterir mi?”
+• “Botrader projesinin DUAL oturumlarını listele.” ve “ADX görevinde Claude ile son iki soru ve cevabı aynen göster.” dual_sessions aynı başlatıcıdaki son 20 kaydı getirir. dual_read sayfa 1 en yeni, 2 bir önceki konuşma turudur.
+• Aynı Windows profili, aynı başlatıcı, aynı danışman ve birebir aynı proje ve görev adıyla devam edilir. Farklı işler için benzersiz adlar kullanın. Danışman ayrı çalışma dizininde çalışır. Yerel geçmişin IDE kenar çubuğuna otomatik eklenmesi garanti edilmez.
+• OTURUMLAR.cmd ile bütün kayıtları listeleyip okuyabilir veya sağlayıcı geçmişi hâlâ varsa oturuma devam edebilirsiniz. Claude Desktop seçeneği uyumlu kurulum gerektirir. Aynı görüşmeyi iki yerde aynı anda sürdürmeyin.
+• %LOCALAPPDATA%\DUAL-MCP içinde sessions.sqlite3 kimlikleri, threads altındaki JSONL dosyaları başarılı DUAL sorularını ve yanıtlarını şifresiz tutar. KALDIR.cmd bunları silmez. Gizli bilgi paylaşmayın. Geçmişi IDE'ye çağırmak o metni ana modele iletir. Manuel devam mesajları ve önceki sürümün geçici görüşmeleri bu günlüğe aktarılmaz.
+
+MODEL SEÇİMİ • 0.6.0
+
+Mevcut IDE sohbetinde aşağıdaki cümleleri kullanın. Model seçimi danıştığınız ajanı etkiler. Açık ana sohbetin modelini kendi uygulamasından seçin. MCP araçları görünmüyorsa uygulamayı tamamen kapatıp açın ve dual_peers kaydını kontrol edin.
+
+1. Liste
+“DUAL dual_models ile model listesini, liste kaynaklarını ve kayıtlı tercihleri göster.”
+Claude kısa adlar ve ön ayar sunar. Codex yerel models_cache.json listesini, Antigravity agy models sonucunu kullanır. Erişim hesaba bağlıdır. Eksik liste durumunda tam kimlik de girilebilir.
+
+2. Tek seferlik seçim
+Codex içinden “Botrader projesi, ADX görevinde sadece bu soru için Claude'a sonnet ile sor. ADX yön gösterir mi?”
+Claude Code içinden “Codex'e gpt-6.3-astra ile sor. Bu test planında eksik var mı?”
+Codex içinden “Aynı görevi ekibe sor. Claude için claude-fable-5-2, Antigravity için gemini-4-neon-low kullan.”
+Tek seferlik seçim, DUAL tercihlerini değiştirmez. Oturumda native kullanıldığında araç son modeli hatırlayabilir.
+
+3. Kalıcı tercihler
+“DUAL'da Claude varsayılanını claude-fable-5-2 yap.”
+“DUAL'da Codex varsayılanını native yap.” (Modeli CLI seçer.)
+“DUAL'da Claude default ayarını reset ile ilk haline getir.”
+Her tercih Windows kullanıcısına aittir ve tüm projelere uygulanır. KALDIR.cmd ayarları silmez.
+
+4. Otomatik seçim
+“DUAL'da Claude varsayılanını auto yap. Hafif işlerde sonnet, standart ve ağır işlerde claude-fable-5-2 kullan.”
+“Antigravity için yalnızca bu istekte auto ve heavy kullan.”
+Başlatan asistan görevi sınıflandırır. Sınıf gönderilmezse standard geçerlidir. Otomatik seçim kota veya fiyat ölçmez. Her sınıfı ayrıca değiştirebilirsiniz.
+
+Sağlayıcı     default            light                 standard          heavy
+claude        claude-fable-5-2   sonnet                claude-fable-5-2  claude-fable-5-2
+codex         native             gpt-6.2-sol           native            gpt-6.3-astra
+agy           native             gemini-4-neon-low     native            gemini-4-neon-high
+
+5. Doğrulama
+“Botrader ADX görevinde Claude ile son yazışmayı ve model bilgilerini göster.”
+requested DUAL'ın gönderdiği seçimdir. reported CLI kullanım bilgisidir. Birden çok model oturum geneline ait olabilir. Boş liste veya unknown, sağlayıcının modeli bildirmediğini gösterir. Erişim hatasında listeyi kontrol edip başka model seçin. DUAL otomatik olarak başka modelle yeniden denemez.
+
+Araç adları
+dual_models isteğe bağlı peer alır. dual_set_model için peer = claude, codex veya agy, slot = default, light, standard veya heavy, model = kimlik, native, reset veya yalnızca default için auto.
+consult_claude, consult_codex ve consult_antigravity tek model için model alır. consult_team için models örneği {"claude":"sonnet","agy":"gemini-4-neon-low"}. complexity = light, standard veya heavy.
